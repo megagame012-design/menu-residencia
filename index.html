@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17120e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Menú Diario">
+<meta name="description" content="Menú diario de la residencia (invierno 26-27), con rotación Basal 1-2-3, horarios y cuenta atrás.">
+<title>Menú Diario · Residencia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#17120e;--line:rgba(255,245,230,.16);--gold:#e8b96f;--gold2:#f4d39b;--cream:#fff7ed;--muted:#b9ada0;--veg:#a8c39a;--shadow:0 22px 70px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 85% 5%,rgba(177,121,62,.22),transparent 34%),radial-gradient(ellipse at 0% 48%,rgba(111,76,48,.18),transparent 35%),linear-gradient(145deg,#211810,#120f0d 65%,#1c1510);background-attachment:fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body.veg{background:radial-gradient(ellipse at 85% 5%,rgba(120,160,95,.2),transparent 34%),radial-gradient(ellipse at 0% 48%,rgba(80,110,60,.16),transparent 35%),linear-gradient(145deg,#171c12,#0f120d 65%,#151a10);background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{width:min(100% - 30px,680px);margin:auto;position:relative;padding:22px 0 110px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.04em}.brand span{color:var(--gold2)}
+.live{display:flex;align-items:center;gap:7px;color:#d8c9b8;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#a9c995;box-shadow:0 0 12px #a9c995}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:650}
+.hero{border:1px solid var(--line);border-radius:30px;padding:24px 22px 22px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.045));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:230px;height:230px;right:-110px;top:-140px;border-radius:50%;background:rgba(240,190,120,.17);filter:blur(35px);pointer-events:none}
+.date-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.date{font-size:13px;color:#d4c8bb;text-transform:capitalize}
+.hero h1{font-size:clamp(30px,8vw,46px);line-height:1.03;letter-spacing:-.055em;margin:15px 0 9px;font-weight:650}
+.hero h1 span{color:var(--gold2)}
+.sub{font-size:14px;color:#d3c7b9;line-height:1.5;margin:0}
+.timerbox{margin-top:20px;padding:15px 16px;border:1px solid rgba(255,255,255,.12);border-radius:19px;background:rgba(0,0,0,.19)}
+.timer-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.timer-label{font-size:12px;color:#c8b9a9}
+.timer{font-variant-numeric:tabular-nums;font-size:clamp(25px,7vw,34px);font-weight:650;letter-spacing:-.04em;color:var(--gold2)}
+.progress{height:5px;background:rgba(255,255,255,.12);border-radius:9px;margin-top:13px;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c28b4e,#f2d39b);border-radius:9px;transition:width .5s}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 2px 13px}
+.section-head h2{font-size:21px;letter-spacing:-.035em;margin:5px 0 0}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(232,185,111,.32);padding:7px 10px;border-radius:99px;background:rgba(232,185,111,.09);white-space:nowrap}
+.tag.veg{color:#cfe4c2;border-color:rgba(168,195,154,.45);background:rgba(168,195,154,.12)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);margin-bottom:12px}
+.tabs button{border:0;background:transparent;padding:11px 8px;border-radius:12px;color:#c9bdb0;font-weight:600;font-size:14px}
+.tabs button small{display:block;font-weight:400;font-size:10px;color:#9e9184;margin-top:2px}
+.tabs button.active{background:linear-gradient(145deg,#e9bd7b,#c99353);color:#21170e}
+.tabs button.active small{color:#4d3823}
+.menu-card{border:1px solid var(--line);border-radius:25px;padding:19px 18px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 45px rgba(0,0,0,.18)}
+.food-group+.food-group{margin-top:16px}
+.food-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.food-list{display:grid;gap:8px}
+.food{font-size:15px;line-height:1.4;color:#f4e9dc;padding:12px 13px;border-radius:12px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.055)}
+.food.primary{background:rgba(225,174,103,.12);border-color:rgba(225,174,103,.16)}
+body.veg .food.primary{background:rgba(168,195,154,.13);border-color:rgba(168,195,154,.2)}
+.food.empty{color:var(--muted);font-style:italic}
+.detail-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.detail{padding:13px;border-radius:14px;background:rgba(255,255,255,.055)}
+.detail b{display:block;font-size:10px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.detail span{font-size:13px;color:#f0e5d8;line-height:1.4}
+.weekbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.weekbar .lbl{font-size:13px;color:#d4c8bb;text-align:center;flex:1}
+.weekbar .lbl b{color:var(--gold2);font-weight:600}
+.arrow{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.045);font-size:18px;line-height:1}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{border:1px solid var(--line);border-radius:14px;padding:10px 2px;text-align:center;background:rgba(255,255,255,.045);color:#c9bdb0}
+.day strong{display:block;font-size:12px}.day small{display:block;font-size:11px;margin-top:5px;color:#9e9184}
+.day.today:not(.active){border-color:rgba(232,185,111,.65);color:var(--gold2)}
+.day.active{background:linear-gradient(145deg,#e9bd7b,#c99353);border-color:transparent;color:#21170e;box-shadow:0 7px 22px rgba(205,151,83,.22)}
+.day.active small{color:#4d3823}
+.todaybtn{display:block;margin:12px auto 0;border:1px solid rgba(232,185,111,.32);background:rgba(232,185,111,.09);color:var(--gold2);border-radius:99px;padding:8px 14px;font-size:12px}
+.todaybtn[hidden]{display:none}
+.next-card{margin-top:22px;padding:16px 17px;border-radius:19px;border:1px solid var(--line);background:rgba(255,255,255,.045);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.next-card p{margin:0}.next-card .muted{font-size:11px;color:var(--muted);margin-bottom:5px;letter-spacing:.08em}
+.next-card .name{font-size:15px;font-weight:600}.next-card .dish{font-size:12px;color:#d3c7b9;margin-top:4px}
+.next-card .when{font-size:12px;color:var(--gold2);text-align:right;white-space:nowrap}
+.footer{text-align:center;color:#897d71;font-size:10px;letter-spacing:.08em;margin:27px 0 4px}
+.vegfab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:10;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:12px 16px 12px 13px;background:rgba(30,24,18,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:13px;font-weight:600;color:#e9dccd}
+.vegfab .sw{width:34px;height:20px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;transition:background .2s}
+.vegfab .sw:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.vegfab[aria-pressed="true"]{border-color:rgba(168,195,154,.55);color:#dff0d4;background:rgba(28,40,22,.88)}
+.vegfab[aria-pressed="true"] .sw{background:#7fae68}
+.vegfab[aria-pressed="true"] .sw:after{transform:translateX(14px)}
+@media(min-width:600px){.wrap{padding-top:34px}.hero{padding:30px}.menu-card{padding:23px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">Menú <span>Diario</span></div>
+    <div class="live"><i class="dot"></i><span>En directo</span></div>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div class="date-row"><span class="eyebrow" id="weekday">HOY</span><span class="date" id="dateText">—</span></div>
+    <h1 id="heroTitle">Tu día,<br><span>bien servido.</span></h1>
+    <p class="sub" id="heroSub">Consultando el horario del comedor…</p>
+    <div class="timerbox">
+      <div class="timer-top"><span class="timer-label" id="timerLabel">Próximo servicio</span><strong class="timer" id="countdown">--:--:--</strong></div>
+      <div class="progress"><i id="progressBar"></i></div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div><div class="eyebrow" id="menuEyebrow">MENÚ DE HOY</div><h2 id="menuDayTitle">—</h2></div>
+    <span class="tag" id="basalTag">Basal 1</span>
+  </div>
+  <div class="tabs" role="tablist">
+    <button id="tabLunch" role="tab">Comida<small>13:30 — 16:00</small></button>
+    <button id="tabDinner" role="tab">Cena<small>20:30 — 22:30</small></button>
+  </div>
+  <section class="menu-card" id="foodContent"></section>
+
+  <div class="section-head"><div><div class="eyebrow">PLANIFICA TU SEMANA</div><h2>Menú semanal</h2></div></div>
+  <div class="weekbar">
+    <button class="arrow" id="prevWeek" aria-label="Semana anterior">‹</button>
+    <div class="lbl" id="weekLabel">—</div>
+    <button class="arrow" id="nextWeek" aria-label="Semana siguiente">›</button>
+  </div>
+  <nav class="week" id="weekNav" aria-label="Elegir día"></nav>
+  <button class="todaybtn" id="todayBtn" hidden>Volver a hoy</button>
+
+  <section class="next-card">
+    <div><p class="muted">DESPUÉS, ¿QUÉ TOCA?</p><p class="name" id="nextMealName">—</p><p class="dish" id="nextMealDish"></p></div>
+    <p class="when" id="nextMealTime">—</p>
+  </section>
+
+  <footer class="footer">MENÚ DE INVIERNO 26-27 · ROTACIÓN BASAL 1 → 2 → 3</footer>
+</main>
+
+<button class="vegfab" id="vegBtn" aria-pressed="false"><span class="sw"></span><span>Vegetariano</span></button>
+
+<script>
+/* ============ DATOS DEL MENÚ (invierno 26-27) ============
+   Cada lista tiene 7 posiciones: LU, MA, MI, JU, VI, SA, DO.
+   f = primeros, s = segundos, g = guarnición. */
+const MENU = {
+  normal: [
+    { // BASAL 1
+      lunch: {
+        f: [['Arroz con salsa de tomate','Tallarines a la crema de espinacas'],['Garbanzos estofados','Fideuá del monte'],['Arroz con pollo','Coliflor a la gallega'],['Lentejas','Canelones de carne'],['Macarrones a la boloñesa','Alubias estofadas'],['Salteado de verduras','Fideuá de marisco'],['Coliflor al gratén','Paella valenciana']],
+        s: [['Tortilla de patata','Pavo a la jardinera'],['Cabezada de cerdo asado con salsa de mostaza antigua','Abadejo a la romana'],['Calamares encebollados','Revuelto de chorizo'],['Alitas a la BBQ','Limanda a la bilbaína'],['Taquitos de cerdo marinados con champiñones','Pimientos del piquillo rellenos de bacalao'],['Merluza a la marinera','Pollo asado'],['Longanizas encebolladas','Gallineta al horno']],
+        g: ['Patatas fritas','Pisto','Zanahoria baby','Patatas fritas','Puré de patata','Patata panadera','Patatas fritas']
+      },
+      dinner: {
+        f: [['Ensalada campera','Vichyssoise'],['Crema de calabaza','Berenjena rebozada con miel de caña'],['Guisantes con pavo','Sopa de ave'],['Ensaladilla rusa','Judías verdes rehogadas'],['Arroz tres delicias','Crema de calabaza'],['Crema de verduras','Sopa de estrellas'],['Taboulé de cous cous','Hervido valenciano']],
+        s: [['Lomo a la plancha','Croquetas de bacalao'],['Pollo al horno en su salsa','Caella al horno'],['Hamburguesa de pollo','Atún a la plancha'],['Tortilla de patata con cebolla caramelizada','Boquerones a la andaluza'],['Croquetas de jamón o pollo','Fritura de pescado'],['Cordon bleu al horno','Revuelto con atún'],['Rabas de calamar con alioli','Empanada de carne']],
+        g: ['Ensalada','Patata panadera','Patata parisienne','Cous cous con verduras','Pimientos asados','Ensalada','Pimientos asados']
+      }
+    },
+    { // BASAL 2
+      lunch: {
+        f: [['Pasta carbonara','Brócoli salteado'],['Arroz a banda','Menestra'],['Garbanzos estofados','Fusilli con atún'],['Arroz con pollo','Estofado de alubias'],['Pisto manchego','Fideuá de marisco'],['Canelones de carne','Lentejas con verdura'],['Judías salteadas con jamón','Paella valenciana']],
+        s: [['Chuletas con aceite de tomillo','Empanadilla de atún'],['Guiso de costilla y patata','Albóndigas de bacalao con salsa de tomate'],['Muslitos de pollo asados','Calamares a la romana'],['Merluza a la romana','Magro con tomate'],['Albóndigas estofadas','Pimientos del piquillo rellenos de bacalao'],['Pollo asado','Guiso de calamares'],['Variado de croquetas','Merluza al horno']],
+        g: ['Cebolla parisina','Cous cous','Patata panadera','Asadillo de pimientos','Cous cous','Patata dado','Pisto de verduras']
+      },
+      dinner: {
+        f: [['Arroz thai salteado con verduras y soja','Crema de calabacín'],['Guisantes a la riojana','Sopa de fideos'],['Crema de verduras','Ensaladilla rusa'],['Ensalada de pasta','Calabacín rebozado'],['Crema de calabaza','Brócoli al gratén'],['Sopa de ave','Menestra de verduras'],['Crema de zanahoria','Rollitos de primavera']],
+        s: [['Pollo al ajillo','Merluza en salsa verde'],['Tortilla de patata','Pollo empanado'],['Nuggets de pescado','Wok de cerdo con verduritas'],['Roti de pavo en salsa de manzana','Revuelto de ajetes con gambas'],['Hamburguesa de ternera completa','Abadejo a la plancha'],['Empanada de carne','Tortilla con pavo'],['Revuelto de bacon','Buñuelos de bacalao']],
+        g: ['Patatas fritas','Ensalada mixta','Calabacín al horno','Puré de patata','Patatas fritas','Ensalada','Verduras asadas con patata']
+      }
+    },
+    { // BASAL 3
+      lunch: {
+        f: [['Arroz a banda','Lasaña de patata'],['Potaje de alubias','Brócoli gratinado con bechamel'],['Tallarines carbonara','Gazpacho manchego'],['Arroz al horno','Espinacas a la crema'],['Olleta alicantina','Menestra'],['Fideuá de marisco','Judías verdes con zanahoria'],['Lentejas de verduras','Paella valenciana']],
+        s: [['Lomo adobado a la plancha','Abadejo con tomate'],['Ravioli de carne con tomate','Cinta de lomo en salsa de manzana'],['Muslitos al horno','Varitas de merluza'],['Huevos provenzal','Costillar BBQ'],['Magro con tomate','Calamares encebollados'],['Tortilla de patatas','Pollo asado'],['Merluza en salsa verde','Albóndigas en salsa de tomate casera']],
+        g: ['Zanahoria con espinacas','Cous cous de verduras','Pimientos asados','Cous cous con pimientos','Patatas fritas','Patata panadera','Puré de patatas']
+      },
+      dinner: {
+        f: [['Sopa juliana','Judías verdes con jamón'],['Crema de boniato con picatostes','Ensalada césar'],['Sopa minestrone','Menestra de verduras rehogada con ajada'],['Ensaladilla rusa','Crema de verduras'],['Crema de calabacín','Hervido valenciano'],['Crema de guisantes','Sopa maravilla'],['Ensalada de pasta','Sopa de picadillo']],
+        s: [['Pechuga de pollo a la plancha','Fogonero a la andaluza'],['Hamburguesa de ternera completa','Caella en adobo'],['Empanadillas de atún horneadas','Chuletas de cerdo en aceite de tomillo'],['Pizza','Salmón a la plancha'],['Fajitas de pollo con verduras','Abadejo al horno'],['Nuggets de pescado','Roti de pavo en salsa española'],['Muslitos de pollo en salsa','Buñuelos de bacalao']],
+        g: ['Patata parisienne','Patatas fritas','Arroz blanco','Pisto con tomate','Patata dado','Zanahoria baby','Patatas fritas']
+      }
+    }
+  ],
+  veg: [
+    { // BASAL 1 VEGE
+      lunch: {
+        f: [['Tallarines a la crema de espinacas'],['Pisto con tofu'],['Alcachofas salteadas'],['Lentejas con verduras'],['Pasta con salsa de tomate y calabacín'],['Fideuá de verduras'],['Coliflor al gratén']],
+        s: [['Tortilla de patata'],['Garbanzos estofados con verdura'],['Rollito primavera'],['Hamburguesa de patata'],['Alubias estofadas'],['Salteado de verduras con soja texturizada'],['Arroz de verduras']],
+        g: ['Patatas fritas','Tomate provenzal','Zanahoria baby','Patatas fritas','Puré de patata','Patata panadera','Patatas fritas']
+      },
+      dinner: {
+        f: [['Ensalada campera'],['Crema de calabaza'],['Guisantes rehogados con cebolla'],['Ensaladilla rusa'],['Arroz tres delicias'],['Crema de verduras'],['Hervido valenciano']],
+        s: [['Hamburguesa vegetariana'],['Berenjena rebozada con miel de caña'],['Albóndigas veganas con salsa de tomate'],['Cous cous con verdura'],['Espinacas a la crema con pasas'],['Rollito primavera'],['Tofu salteado']],
+        g: ['Ensalada','Patata panadera','Patata parisienne','Champiñón al ajillo','Pimientos asados','Ensalada','Pimientos asados']
+      }
+    },
+    { // BASAL 2 VEGE
+      lunch: {
+        f: [['Brócoli salteado'],['Menestra'],['Fusilli salteados'],['Arroz con verdura'],['Fideuá de verdura'],['Lentejas con arroz'],['Paella de verduras']],
+        s: [['Pasta con verduras'],['Arroz de verduras'],['Garbanzos estofados con verduras'],['Alubias estofadas con verdura'],['Albóndigas veganas en salsa'],['Canelones de espinacas'],['Croquetas de espinacas']],
+        g: ['Cebolla parisina','Cous cous','Patata panadera','Asadillo de pimientos','Cous cous','Patata dado','Tomate asado']
+      },
+      dinner: {
+        f: [['Arroz thai salteado con verduras y soja'],['Guisantes a la riojana'],['Crema de verduras'],['Ensalada de pasta'],['Crema de calabaza'],[],[]],
+        s: [['Crema de calabacín con crujiente de soja'],['Rollito de primavera'],['Tofu ahumado con tomate'],['Rollito primavera'],['Hamburguesa vegetariana'],['Calabacín relleno de soja texturizada'],['Rollitos de primavera']],
+        g: ['Patatas fritas','Ensalada mixta','Calabacín al horno','Puré de patata','Patatas fritas','Ensalada','Calabacín a la plancha']
+      }
+    },
+    { // BASAL 3 VEGE
+      lunch: {
+        f: [['Arroz con verduras'],['Brócoli gratinado con bechamel'],['Pasta con tomate'],['Espinacas a la crema'],['Cocido de garbanzos con verduras'],['Coliflor al gratén'],['Lentejas de verduras']],
+        s: [['Lasaña de patata con soja texturizada'],['Potaje de alubias'],['Croquetas de espinacas'],['Arroz de verduras y soja texturizada'],['Rollitos de primavera'],['Tortilla de patata'],['Albóndigas veganas en salsa de tomate casera']],
+        g: ['Zanahoria baby','Cous cous de verduras','Pimientos asados','Patata asada','Patatas fritas','Patata panadera','Puré de patatas']
+      },
+      dinner: {
+        f: [['Sopa juliana'],['Crema de boniato con picatostes'],['Menestra de verduras rehogada con ajada'],['Ensaladilla rusa'],['Crema de calabacín'],['Crema de guisantes'],['Ensalada de pasta']],
+        s: [['Tofu encebollado'],['Hamburguesa vegana'],['Rollito primavera'],['Pizza de verduras'],['Fajitas de tofu con verduras'],['Hamburguesa vegetal'],['Tofu encebollado']],
+        g: ['Patata parisienne','Patatas fritas','Arroz blanco','Tomate a la plancha','Patata dado','Zanahoria baby','Patatas fritas']
+      }
+    }
+  ]
+};
+const DESSERT = 'Fruta / Lácteo';
+
+/* ============ ROTACIÓN ============
+   La semana del lunes 30/11/2026 es BASAL 1. Cada lunes avanza: 1 → 2 → 3 → 1… */
+const ANCHOR = Date.UTC(2026, 10, 30) / 864e5; // lunes 30 nov 2026 = Basal 1
+const ANCHOR_BASAL = 0;
+
+const SERVICES = [
+  {key:'breakfast', name:'Desayuno', start:6*60+45, end:9*60},
+  {key:'lunch',     name:'Comida',   start:13*60+30, end:16*60},
+  {key:'dinner',    name:'Cena',     start:20*60+30, end:22*60+30}
+];
+const DAYS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const SHORT = ['LU','MA','MI','JU','VI','SA','DO'];
+const MONTHS = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+const pad = n => String(n).padStart(2,'0');
+const hm = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const hms = s => `${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(Math.floor(s%60))}`;
+
+// Hora actual en Madrid
+function now(){
+  const o = {};
+  new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
+    .formatToParts(new Date()).forEach(p => o[p.type] = p.value);
+  const dayNum = Date.UTC(+o.year, +o.month-1, +o.day) / 864e5;
+  return { dayNum, sec: +o.hour*3600 + +o.minute*60 + +o.second };
+}
+const dow = dn => ((dn - ANCHOR) % 7 + 7) % 7;               // 0 = lunes
+const weekStart = dn => dn - dow(dn);
+const basalOf = dn => ((Math.floor((dn - ANCHOR) / 7) + ANCHOR_BASAL) % 3 + 3) % 3;
+const dateOf = dn => new Date(dn * 864e5);
+const dayLabel = dn => { const d = dateOf(dn); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`; };
+const longDate = dn => new Intl.DateTimeFormat('es-ES',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dateOf(dn));
+
+function getMeal(dn, meal, veg){
+  const b = MENU[veg ? 'veg' : 'normal'][basalOf(dn)][meal], i = dow(dn);
+  return { first: b.f[i], second: b.s[i], garnish: b.g[i], dessert: DESSERT };
+}
+
+// Qué mostrar por defecto: comida hasta las 16:00, cena hasta las 22:30, luego la comida de mañana
+function autoPick(t){
+  const m = t.sec / 60;
+  if (m < 16*60) return { day: t.dayNum, meal: 'lunch' };
+  if (m < 22*60+30) return { day: t.dayNum, meal: 'dinner' };
+  return { day: t.dayNum + 1, meal: 'lunch' };
+}
+
+/* ============ ESTADO ============ */
+const state = { veg: localStorage.getItem('veg') === '1', day: null, meal: null, manual: false, week: null };
+
+const $ = id => document.getElementById(id);
+
+function renderMenu(){
+  const t = now();
+  const {day, meal} = state;
+  const b = basalOf(day);
+  const data = getMeal(day, meal, state.veg);
+  const rel = day === t.dayNum ? 'HOY' : day === t.dayNum + 1 ? 'MAÑANA' : day === t.dayNum - 1 ? 'AYER' : DAYS[dow(day)].toUpperCase();
+  $('menuEyebrow').textContent = `MENÚ DE ${rel} · ${meal === 'lunch' ? 'COMIDA' : 'CENA'}`;
+  $('menuDayTitle').textContent = `${DAYS[dow(day)]} ${dayLabel(day)}`;
+  $('basalTag').textContent = `Basal ${b+1}${state.veg ? ' · Vege' : ''}`;
+  $('basalTag').classList.toggle('veg', state.veg);
+  $('tabLunch').classList.toggle('active', meal === 'lunch');
+  $('tabDinner').classList.toggle('active', meal === 'dinner');
+
+  const list = items => items.length
+    ? items.map((v,i) => `<div class="food ${i===0?'primary':''}">${v}</div>`).join('')
+    : `<div class="food empty">Sin plato indicado en el menú</div>`;
+  const multi = !state.veg;
+  $('foodContent').innerHTML =
+    `<div class="food-group"><div class="food-label">${multi ? 'Primeros · elige uno' : 'Primero'}</div><div class="food-list">${list(data.first)}</div></div>` +
+    `<div class="food-group"><div class="food-label">${multi ? 'Segundos · elige uno' : 'Segundo'}</div><div class="food-list">${list(data.second)}</div></div>` +
+    `<div class="detail-row"><div class="detail"><b>Guarnición</b><span>${data.garnish}</span></div><div class="detail"><b>Postre</b><span>${data.dessert}</span></div></div>`;
+
+  renderWeek(t);
+}
+
+function renderWeek(t){
+  const ws = state.week;
+  $('weekLabel').innerHTML = `Semana del ${dayLabel(ws)} · <b>Basal ${basalOf(ws)+1}</b>`;
+  const nav = $('weekNav'); nav.innerHTML = '';
+  for (let i = 0; i < 7; i++){
+    const dn = ws + i;
+    const btn = document.createElement('button');
+    btn.className = 'day' + (dn === state.day ? ' active' : '') + (dn === t.dayNum ? ' today' : '');
+    btn.innerHTML = `<strong>${SHORT[i]}</strong><small>${dn === t.dayNum ? 'HOY' : dateOf(dn).getUTCDate()}</small>`;
+    btn.onclick = () => { state.day = dn; state.manual = true; renderMenu(); };
+    nav.appendChild(btn);
+  }
+  const auto = autoPick(t);
+  $('todayBtn').hidden = !state.manual && state.week === weekStart(auto.day);
+}
+
+function renderHero(){
+  const t = now(), m = t.sec / 60, today = dow(t.dayNum);
+  $('weekday').textContent = `${DAYS[today].toUpperCase()} · BASAL ${basalOf(t.dayNum)+1}`;
+  $('dateText').textContent = longDate(t.dayNum);
+
+  let cur = SERVICES.find(s => m >= s.start && m < s.end);
+  let next, nextDay = t.dayNum;
+  if (cur) {
+    $('heroTitle').innerHTML = `¡Buen provecho!<br><span>${cur.name.toLowerCase()} en marcha.</span>`;
+    $('heroSub').textContent = `Estás dentro del horario de ${cur.name.toLowerCase()}. Termina a las ${hm(cur.end)}.`;
+    $('timerLabel').textContent = 'Tiempo para que termine';
+    $('countdown').textContent = hms(Math.max(0, cur.end*60 - t.sec));
+    $('progressBar').style.width = `${Math.min(100, (m - cur.start) / (cur.end - cur.start) * 100)}%`;
+    next = SERVICES[SERVICES.indexOf(cur) + 1];
+    if (!next) { next = SERVICES[0]; nextDay++; }
+  } else {
+    next = SERVICES.find(s => m < s.start);
+    if (!next) { next = SERVICES[0]; nextDay++; }
+    const diff = next.start*60 - t.sec + (nextDay > t.dayNum ? 86400 : 0);
+    $('heroTitle').innerHTML = `Tu próximo<br><span>${next.name.toLowerCase()}.</span>`;
+    $('heroSub').textContent = nextDay > t.dayNum
+      ? `Por hoy el comedor ha terminado. Mañana desayuno a las ${hm(next.start)}.`
+      : `${next.name} de ${hm(next.start)} a ${hm(next.end)}.`;
+    $('timerLabel').textContent = 'Tiempo para que empiece';
+    $('countdown').textContent = hms(diff);
+    $('progressBar').style.width = '0%';
+    // "Después" = el servicio siguiente al próximo
+    const i = SERVICES.indexOf(next);
+    if (i + 1 < SERVICES.length) next = SERVICES[i + 1]; else { next = SERVICES[0]; nextDay++; }
+  }
+
+  const when = nextDay === t.dayNum ? '' : nextDay === t.dayNum + 1 ? ' · mañana' : ` · ${DAYS[dow(nextDay)].toLowerCase()}`;
+  $('nextMealName').textContent = next.name + when;
+  $('nextMealTime').textContent = `${hm(next.start)} — ${hm(next.end)}`;
+  if (next.key === 'breakfast') $('nextMealDish').textContent = '';
+  else {
+    const d = getMeal(nextDay, next.key, state.veg);
+    $('nextMealDish').textContent = [d.first[0], d.second[0]].filter(Boolean).join(' · ');
+  }
+}
+
+function syncAuto(){
+  if (state.manual) return;
+  const a = autoPick(now());
+  if (a.day !== state.day || a.meal !== state.meal){
+    state.day = a.day; state.meal = a.meal; state.week = weekStart(a.day);
+    renderMenu();
+  }
+}
+
+/* ============ EVENTOS ============ */
+$('tabLunch').onclick = () => { state.meal = 'lunch'; state.manual = true; renderMenu(); };
+$('tabDinner').onclick = () => { state.meal = 'dinner'; state.manual = true; renderMenu(); };
+$('prevWeek').onclick = () => { state.week -= 7; state.day = state.week + dow(state.day); state.manual = true; renderMenu(); };
+$('nextWeek').onclick = () => { state.week += 7; state.day = state.week + dow(state.day); state.manual = true; renderMenu(); };
+$('todayBtn').onclick = () => { state.manual = false; state.day = null; syncAuto(); };
+function applyVeg(){
+  document.body.classList.toggle('veg', state.veg);
+  $('vegBtn').setAttribute('aria-pressed', state.veg);
+}
+$('vegBtn').onclick = () => {
+  state.veg = !state.veg; localStorage.setItem('veg', state.veg ? '1' : '0');
+  applyVeg(); renderMenu(); renderHero();
+};
+
+applyVeg();
+syncAuto();
+renderHero();
+setInterval(() => { renderHero(); syncAuto(); }, 1000);
+</script>
+</body>
+</html>
